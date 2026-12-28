@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>He Can See Us | Eric Nortmann</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --purple: #820385;
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000000;
+        }
+
+        .project-detail-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .project-detail-card {
+            background: #fff;
+            border: 3px solid var(--purple);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 900px;
+            padding: 3rem 3rem;
+            margin: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .project-detail-image {
+            width: 100%;
+            max-width: 500px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1.5px solid #ddd;
+            margin-bottom: 2rem;
+            background: #eee;
+        }
+
+        .project-detail-title {
+            color: var(--purple);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .project-site-link {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: var(--purple);
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+            .project-site-link:hover {
+                background: #4b014b;
+                color: #fff;
+            }
+
+        .project-detail-desc {
+            color: #333;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            text-align: left;
+            width: 100%;
+        }
+
+            .project-detail-desc p {
+                margin-bottom: 1.2rem;
+            }
+
+        /* Technical Code Blocks and Images */
+        .tech-section {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eaeaea;
+        }
+
+            .tech-section h3 {
+                color: var(--purple);
+                font-size: 1.4rem;
+                margin-bottom: 0.5rem;
+            }
+
+        .project-detail-gif {
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5rem auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+        .video-container {
+            width: 100%;
+            max-width: 750px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            background: #000;
+        }
+
+            .video-container video {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                display: block;
+                object-fit: contain;
+            }
+
+
+
+        .back-link {
+            margin-top: 2rem;
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+            align-self: center;
+        }
+
+            .back-link:hover {
+                color: #4b014b;
+                text-decoration: underline;
+            }
+
+        @media (max-width: 600px) {
+            .project-detail-card {
+                padding: 1.5rem 1rem;
+                margin: 1rem;
+            }
+
+            .project-detail-image {
+                width: 90vw;
+                height: 140px;
+                margin-bottom: 1rem;
+            }
+
+            .project-detail-title {
+                font-size: 1.8rem;
+            }
+
+            .project-detail-desc {
+                font-size: 1.05rem;
+            }
+
+            .tech-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-site-link,
+            .back-link {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    <div class="project-detail-container">
+        <div class="project-detail-card">
+            <img src="pics/HCSU.png" alt="He Can See Us" class="project-detail-image" />
+            <div class="project-detail-title">He Can See Us</div>
+
+            <div class="project-detail-desc">
+                <p>He Can See Us is a multiplayer survival game made in Unity where players must hide from a player playing as a monster using a virtual reality headset. Players on desktop run for refuge in a desperate attempt to shelter from the monster's wrath!</p>
+                <p>This was created in 36 hours for the KnightHacks IX Hackathon</p>
+                <div class="video-container">
+                    <video controls preload="metadata" playsinline poster="pics/HCSU.png">
+                        <source src="pics/webtrailer.mp4" type="video/mp4">
+                        Your browser does not support the MP4 video tag.
+                    </video>
+                </div>
+
+
+
+                <!-- Technical Sections Broken Down for Scannability -->
+                <div class="tech-section">
+                    <h3>My Work</h3>
+                    <p>For this project, I took a slightly less technical role and focused more on the looks and presentation of this project. I worked on the UI, invisibility ability functionality,
+                 and some of the gameplay loop features like round ending and win condition checking.</p>
+                    
+                </div>
+            </div>
+
+            <div class="button-container">
+           
+                <a href="https://devpost.com/software/he-can-see-us" class="project-site-link" target="_blank" rel="noopener">
+                    View Full Project on Devpost
+                </a>
+            </div>
+
+            <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        const STAR_COUNT = 120;
+        const STAR_COLOR = 'rgba(255,255,255,0.85)';
+        const STAR_SIZE = [0.5, 1.2];
+        const STAR_SPEED = [0.05, 0.25];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function randomBetween(a, b) {
+            return a + Math.random() * (b - a);
+        }
+
+        function createStars() {
+            stars = [];
+            for (let i = 0; i < STAR_COUNT; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: randomBetween(STAR_SIZE[0], STAR_SIZE[1]),
+                    speed: randomBetween(STAR_SPEED[0], STAR_SPEED[1])
+                });
+            }
+        }
+        createStars();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let star of stars) {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.r, 0, 2 * Math.PI);
+                ctx.fillStyle = STAR_COLOR;
+                ctx.shadowColor = '#fff';
+                ctx.shadowBlur = 8;
+                ctx.fill();
+                star.y += star.speed;
+                if (star.y > canvas.height) {
+                    star.x = Math.random() * canvas.width;
+                    star.y = 0;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
